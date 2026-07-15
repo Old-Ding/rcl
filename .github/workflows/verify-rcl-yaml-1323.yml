@@ -1,6 +1,9 @@
 name: Verify rcl YAML parser PR 1323
 
 on:
+  push:
+    branches:
+      - codex/verify-rcl-1323
   workflow_dispatch:
 
 jobs:
