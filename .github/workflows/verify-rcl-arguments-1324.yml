@@ -25,5 +25,7 @@ jobs:
           rosdep install --from-paths src --ignore-src -r -y
           colcon build --packages-select rcl --event-handlers console_direct+
           source install/setup.bash
+          export LD_LIBRARY_PATH="/tmp/colcon_ws/build/rcl:${LD_LIBRARY_PATH}"
+          ldd build/rcl/test/test_arguments | grep 'librcl\.so'
           colcon test --packages-select rcl --event-handlers console_direct+
           colcon test-result --verbose
